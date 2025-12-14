@@ -1,0 +1,6 @@
+WAIT 5000
+OPEN_ACTIVITY com.hungerbox.customer.common com.hungerbox.customer.prelogin.activity.MainActivity
+WAIT 1000
+DUMP_UI
+WAIT 5000
+CLICK_BY_TEXT [Golden Kitchen-Main Meal (Sneha Counter)]

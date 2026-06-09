@@ -114,21 +114,24 @@ public class ClickByTextScript implements Executor {
         if (bounds == null) {
             return false;
         } else {
-            Pattern p = Pattern.compile("\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]");
-            Matcher m = p.matcher(bounds);
-            if (m.matches()) {
-                int x1 = Integer.parseInt(m.group(1));
-                int y1 = Integer.parseInt(m.group(2));
-                int x2 = Integer.parseInt(m.group(3));
-                int y2 = Integer.parseInt(m.group(4));
+            return clickAccordingToBounds(bounds);
+        }
+    }
 
-                int centerX = (x1 + x2) / 2;
-                int centerY = (y1 + y2) / 2;
-                ClickScript clickScript = new ClickScript();
-                clickScript.execute(String.valueOf(centerX), String.valueOf(centerY));
-                return true;
-            }
+    public boolean clickAccordingToBounds(String bounds) {
+        Pattern p = Pattern.compile("\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]");
+        Matcher m = p.matcher(bounds);
+        if (m.matches()) {
+            int x1 = Integer.parseInt(m.group(1));
+            int y1 = Integer.parseInt(m.group(2));
+            int x2 = Integer.parseInt(m.group(3));
+            int y2 = Integer.parseInt(m.group(4));
 
+            int centerX = (x1 + x2) / 2;
+            int centerY = (y1 + y2) / 2;
+            ClickScript clickScript = new ClickScript();
+            clickScript.execute(String.valueOf(centerX), String.valueOf(centerY));
+            return true;
         }
         return false;
     }

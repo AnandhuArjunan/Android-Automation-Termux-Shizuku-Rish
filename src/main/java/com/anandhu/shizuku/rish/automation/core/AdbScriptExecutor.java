@@ -1,6 +1,7 @@
 package com.anandhu.shizuku.rish.automation.core;
 
 import com.anandhu.shizuku.rish.automation.scripts.InputScript;
+import com.anandhu.shizuku.rish.automation.util.ProcessResult;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -53,5 +54,41 @@ public class AdbScriptExecutor {
         }
     }
 
+    public static ProcessResult execute(String[] command){
+        if (command == null || command.length == 0) {
+            System.err.println("Command cannot be null or empty.");
+            return new ProcessResult(-1, "", "Command cannot be null or empty.");
+        }
+        String prefix = AutomationProperties.getProperty("rish.adb.path");
+        if(prefix == null) prefix = "";
+        String commandString = String.join(" ", command);
+        String commandWithAbsPath = "/system/bin/"+commandString;
+        String finalCommand = prefix + (prefix.isEmpty() ? "" : " ") + commandWithAbsPath;
+        System.out.println("Executing command: " + finalCommand);
+        
+        StringBuilder stdout = new StringBuilder();
+        StringBuilder stderr = new StringBuilder();
+        try {
+            Runtime runtime = Runtime.getRuntime();
+            Process process = runtime.exec(finalCommand);
+            try (
+                BufferedReader out = new BufferedReader(new InputStreamReader(process.getInputStream()));
+                BufferedReader err = new BufferedReader(new InputStreamReader(process.getErrorStream()))
+            ) {
+                String line;
+                while ((line = out.readLine()) != null) {
+                    stdout.append(line).append('\n');
+                }
+                while ((line = err.readLine()) != null) {
+                    stderr.append(line).append('\n');
+                }
+            }
+            int exitCode = process.waitFor();
+            return new ProcessResult(exitCode, stdout.toString().trim(), stderr.toString().trim());
+        } catch (Exception e) {
+            System.out.println("Command Execution Error: " + e.getMessage());
+            return new ProcessResult(-1, stdout.toString(), e.getMessage());
+        }
+    }
 
 }

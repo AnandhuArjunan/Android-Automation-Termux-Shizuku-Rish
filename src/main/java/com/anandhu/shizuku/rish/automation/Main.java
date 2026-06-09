@@ -11,6 +11,7 @@ import java.nio.file.Path;
 
 import com.anandhu.AscriptLexer;
 import com.anandhu.AscriptParser;
+import com.anandhu.shizuku.rish.automation.core.ExecutionContext;
 
 public class Main {
     public static void main(String[] args) throws Exception {
@@ -19,7 +20,7 @@ public class Main {
         CommonTokenStream tokens = new CommonTokenStream(lexer);
         AscriptParser parser = new AscriptParser(tokens);
         ParseTree tree = parser.script();
-        AscriptVisitor<Void> ascriptVisitor = new AscriptVisitorImpl();
+        AscriptVisitor<ExecutionContext> ascriptVisitor = new AscriptVisitorImpl();
         ascriptVisitor.visit(tree);
     }
 
